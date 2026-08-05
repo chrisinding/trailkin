@@ -1,0 +1,211 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* AppStore.swift */; };
+		A10000000000000000000002 /* TrailkinPrototypeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* TrailkinPrototypeApp.swift */; };
+		A10000000000000000000003 /* GameSaveRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* GameSaveRepository.swift */; };
+		A10000000000000000000004 /* GameContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* GameContent.swift */; };
+		A10000000000000000000005 /* GameRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000005 /* GameRules.swift */; };
+		A10000000000000000000006 /* GameModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000006 /* GameModels.swift */; };
+		A10000000000000000000007 /* AdventureScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* AdventureScreen.swift */; };
+		A10000000000000000000008 /* CompanionScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000008 /* CompanionScreen.swift */; };
+		A10000000000000000000009 /* DebugPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000009 /* DebugPanel.swift */; };
+		A1000000000000000000000A /* ConstructionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000A /* ConstructionSheet.swift */; };
+		A1000000000000000000000B /* DenScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000B /* DenScreen.swift */; };
+		A1000000000000000000000C /* InventoryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000C /* InventoryScreen.swift */; };
+		A1000000000000000000000D /* LootRevealView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000D /* LootRevealView.swift */; };
+		A1000000000000000000000E /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000E /* OnboardingView.swift */; };
+		A1000000000000000000000F /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000F /* RootView.swift */; };
+		A10000000000000000000010 /* WalkingDistanceProviding.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000010 /* WalkingDistanceProviding.swift */; };
+		A10000000000000000000011 /* DenLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000011 /* DenLayout.swift */; };
+		A10000000000000000000012 /* PlaceholderPixelArtFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000012 /* PlaceholderPixelArtFactory.swift */; };
+		A10000000000000000000013 /* DenScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000013 /* DenScene.swift */; };
+		A10000000000000000000014 /* GameSaveRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000014 /* GameSaveRepositoryProtocol.swift */; };
+		A20000000000000000000001 /* AdventureProgressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* AdventureProgressionTests.swift */; };
+		A20000000000000000000002 /* BondAndDayPhaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* BondAndDayPhaseTests.swift */; };
+		A20000000000000000000003 /* DenConstructionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000003 /* DenConstructionTests.swift */; };
+		A20000000000000000000004 /* LootGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000004 /* LootGeneratorTests.swift */; };
+		A20000000000000000000005 /* PersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000005 /* PersistenceTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D10000000000000000000001 = {isa = PBXContainerItemProxy; containerPortal = F10000000000000000000001 /* Project object */; proxyType = 1; remoteGlobalIDString = D20000000000000000000001; remoteInfo = TrailkinPrototype; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B10000000000000000000001 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/AppStore.swift; sourceTree = "<group>"; };
+		B10000000000000000000002 /* TrailkinPrototypeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/TrailkinPrototypeApp.swift; sourceTree = "<group>"; };
+		B10000000000000000000003 /* GameSaveRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Data/Persistence/GameSaveRepository.swift; sourceTree = "<group>"; };
+		B10000000000000000000004 /* GameContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Domain/Content/GameContent.swift; sourceTree = "<group>"; };
+		B10000000000000000000005 /* GameRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Domain/GameRules/GameRules.swift; sourceTree = "<group>"; };
+		B10000000000000000000006 /* GameModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Domain/Models/GameModels.swift; sourceTree = "<group>"; };
+		B10000000000000000000007 /* AdventureScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Adventures/AdventureScreen.swift; sourceTree = "<group>"; };
+		B10000000000000000000008 /* CompanionScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Companion/CompanionScreen.swift; sourceTree = "<group>"; };
+		B10000000000000000000009 /* DebugPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Debug/DebugPanel.swift; sourceTree = "<group>"; };
+		B1000000000000000000000A /* ConstructionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Den/ConstructionSheet.swift; sourceTree = "<group>"; };
+		B1000000000000000000000B /* DenScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Den/DenScreen.swift; sourceTree = "<group>"; };
+		B1000000000000000000000C /* InventoryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Inventory/InventoryScreen.swift; sourceTree = "<group>"; };
+		B1000000000000000000000D /* LootRevealView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Inventory/LootRevealView.swift; sourceTree = "<group>"; };
+		B1000000000000000000000E /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Onboarding/OnboardingView.swift; sourceTree = "<group>"; };
+		B1000000000000000000000F /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/RootView.swift; sourceTree = "<group>"; };
+		B10000000000000000000010 /* WalkingDistanceProviding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/WalkingDistance/WalkingDistanceProviding.swift; sourceTree = "<group>"; };
+		B10000000000000000000011 /* DenLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpriteKit/Layout/DenLayout.swift; sourceTree = "<group>"; };
+		B10000000000000000000012 /* PlaceholderPixelArtFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpriteKit/PlaceholderArt/PlaceholderPixelArtFactory.swift; sourceTree = "<group>"; };
+		B10000000000000000000013 /* DenScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpriteKit/Scenes/DenScene.swift; sourceTree = "<group>"; };
+		B10000000000000000000014 /* GameSaveRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Data/Repositories/GameSaveRepositoryProtocol.swift; sourceTree = "<group>"; };
+		B20000000000000000000001 /* AdventureProgressionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdventureProgressionTests.swift; sourceTree = "<group>"; };
+		B20000000000000000000002 /* BondAndDayPhaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BondAndDayPhaseTests.swift; sourceTree = "<group>"; };
+		B20000000000000000000003 /* DenConstructionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DenConstructionTests.swift; sourceTree = "<group>"; };
+		B20000000000000000000004 /* LootGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LootGeneratorTests.swift; sourceTree = "<group>"; };
+		B20000000000000000000005 /* PersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTests.swift; sourceTree = "<group>"; };
+		B30000000000000000000001 /* TrailkinPrototype.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TrailkinPrototype.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B30000000000000000000002 /* TrailkinPrototypeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrailkinPrototypeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C10000000000000000000001 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C10000000000000000000002 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E10000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				E10000000000000000000002 /* TrailkinPrototype */,
+				E10000000000000000000003 /* TrailkinPrototypeTests */,
+				E10000000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E10000000000000000000002 /* TrailkinPrototype */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000001, B10000000000000000000002, B10000000000000000000003,
+				B10000000000000000000004, B10000000000000000000005, B10000000000000000000006,
+				B10000000000000000000007, B10000000000000000000008, B10000000000000000000009,
+				B1000000000000000000000A, B1000000000000000000000B, B1000000000000000000000C,
+				B1000000000000000000000D, B1000000000000000000000E, B1000000000000000000000F,
+				B10000000000000000000010, B10000000000000000000011, B10000000000000000000012,
+				B10000000000000000000013,
+				B10000000000000000000014,
+			);
+			path = TrailkinPrototype;
+			sourceTree = "<group>";
+		};
+		E10000000000000000000003 /* TrailkinPrototypeTests */ = {
+			isa = PBXGroup;
+			children = (B20000000000000000000001, B20000000000000000000002, B20000000000000000000003, B20000000000000000000004, B20000000000000000000005);
+			path = TrailkinPrototypeTests;
+			sourceTree = "<group>";
+		};
+		E10000000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (B30000000000000000000001, B30000000000000000000002);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D20000000000000000000001 /* TrailkinPrototype */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F30000000000000000000002;
+			buildPhases = (C30000000000000000000001, C10000000000000000000001, C20000000000000000000001);
+			buildRules = ();
+			dependencies = ();
+			name = TrailkinPrototype;
+			productName = TrailkinPrototype;
+			productReference = B30000000000000000000001;
+			productType = "com.apple.product-type.application";
+		};
+		D20000000000000000000002 /* TrailkinPrototypeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F30000000000000000000003;
+			buildPhases = (C30000000000000000000002, C10000000000000000000002, C20000000000000000000002);
+			buildRules = ();
+			dependencies = (D30000000000000000000001);
+			name = TrailkinPrototypeTests;
+			productName = TrailkinPrototypeTests;
+			productReference = B30000000000000000000002;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					D20000000000000000000001 = { CreatedOnToolsVersion = 16.0; };
+					D20000000000000000000002 = { CreatedOnToolsVersion = 16.0; TestTargetID = D20000000000000000000001; };
+				};
+			};
+			buildConfigurationList = F30000000000000000000001;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = E10000000000000000000001;
+			productRefGroup = E10000000000000000000004;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (D20000000000000000000001, D20000000000000000000002);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C20000000000000000000001 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C20000000000000000000002 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C30000000000000000000001 = {
+			isa = PBXSourcesBuildPhase; buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001, A10000000000000000000002, A10000000000000000000003,
+				A10000000000000000000004, A10000000000000000000005, A10000000000000000000006,
+				A10000000000000000000007, A10000000000000000000008, A10000000000000000000009,
+				A1000000000000000000000A, A1000000000000000000000B, A1000000000000000000000C,
+				A1000000000000000000000D, A1000000000000000000000E, A1000000000000000000000F,
+				A10000000000000000000010, A10000000000000000000011, A10000000000000000000012,
+				A10000000000000000000013,
+				A10000000000000000000014,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C30000000000000000000002 = {
+			isa = PBXSourcesBuildPhase; buildActionMask = 2147483647;
+			files = (A20000000000000000000001, A20000000000000000000002, A20000000000000000000003, A20000000000000000000004, A20000000000000000000005);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D30000000000000000000001 = {isa = PBXTargetDependency; target = D20000000000000000000001; targetProxy = D10000000000000000000001; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		F20000000000000000000001 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_C_LANGUAGE_STANDARD = gnu17; GCC_OPTIMIZATION_LEVEL = 0; ONLY_ACTIVE_ARCH = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		F20000000000000000000002 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; GCC_C_LANGUAGE_STANDARD = gnu17; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES; }; name = Release; };
+		F20000000000000000000003 /* App Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = TrailkinPrototype; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games"; INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIRequiresFullScreen = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 0.1; PRODUCT_BUNDLE_IDENTIFIER = com.example.TrailkinPrototype; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_STRICT_CONCURRENCY = targeted; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Debug; };
+		F20000000000000000000004 /* App Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = TrailkinPrototype; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games"; INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIRequiresFullScreen = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 0.1; PRODUCT_BUNDLE_IDENTIFIER = com.example.TrailkinPrototype; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_STRICT_CONCURRENCY = targeted; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Release; };
+		F20000000000000000000005 /* Tests Debug */ = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.TrailkinPrototypeTests; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_STRICT_CONCURRENCY = targeted; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TrailkinPrototype.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TrailkinPrototype"; }; name = Debug; };
+		F20000000000000000000006 /* Tests Release */ = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.TrailkinPrototypeTests; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_STRICT_CONCURRENCY = targeted; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TrailkinPrototype.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TrailkinPrototype"; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F30000000000000000000001 = {isa = XCConfigurationList; buildConfigurations = (F20000000000000000000001, F20000000000000000000002); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		F30000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (F20000000000000000000003, F20000000000000000000004); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		F30000000000000000000003 = {isa = XCConfigurationList; buildConfigurations = (F20000000000000000000005, F20000000000000000000006); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = F10000000000000000000001 /* Project object */;
+}
