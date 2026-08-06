@@ -37,7 +37,7 @@ private struct MainGameView: View {
             DenScreen()
                 .tabItem { Label("Den", systemImage: "tree.fill") }
                 .tag(0)
-            AdventureScreen()
+            AdventureScreen(onReturnToDen: { selection = 0 })
                 .tabItem { Label("Adventure", systemImage: "map.fill") }
                 .tag(1)
             InventoryScreen()

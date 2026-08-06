@@ -77,6 +77,198 @@ public enum BondProgressionService {
     }
 }
 
+public enum WorldMapValidationIssue: Equatable, Sendable {
+    case duplicateRegionID(RegionID)
+    case missingStartingRegion(RegionID)
+    case duplicateConnectionID(String)
+    case invalidConnectionEndpoint(String)
+    case selfConnection(String)
+    case invalidRouteReference(RegionID)
+}
+
+public enum WorldMapValidator {
+    public static func issues(
+        world: WorldMapDefinition,
+        regions: [RegionDefinition],
+        connections: [RegionConnectionDefinition],
+        routes: [RouteMapDefinition]
+    ) -> [WorldMapValidationIssue] {
+        var result: [WorldMapValidationIssue] = []
+        var seenRegions = Set<RegionID>()
+        for region in regions where !seenRegions.insert(region.id).inserted {
+            result.append(.duplicateRegionID(region.id))
+        }
+        let regionIDs = Set(regions.map(\.id))
+        if !regionIDs.contains(world.startingRegionID) {
+            result.append(.missingStartingRegion(world.startingRegionID))
+        }
+
+        var seenConnections = Set<String>()
+        for connection in connections {
+            if !seenConnections.insert(connection.id).inserted {
+                result.append(.duplicateConnectionID(connection.id))
+            }
+            if !regionIDs.contains(connection.fromRegionID) || !regionIDs.contains(connection.toRegionID) {
+                result.append(.invalidConnectionEndpoint(connection.id))
+            }
+            if !connection.isValid {
+                result.append(.selfConnection(connection.id))
+            }
+        }
+
+        let routeIDs = Set(routes.map(\.id))
+        for region in regions {
+            if let routeID = region.routeDefinitionID, !routeIDs.contains(routeID) {
+                result.append(.invalidRouteReference(region.id))
+            }
+        }
+        return result
+    }
+
+    public static func validConnections(_ connections: [RegionConnectionDefinition]) -> [RegionConnectionDefinition] {
+        connections.filter(\.isValid)
+    }
+}
+
+public enum WorldMapGraph {
+    public static func neighbors(
+        of regionID: RegionID,
+        connections: [RegionConnectionDefinition] = GameContent.regionConnections
+    ) -> Set<RegionID> {
+        Set(connections.compactMap { connection in
+            if connection.fromRegionID == regionID { return connection.toRegionID }
+            if connection.bidirectional, connection.toRegionID == regionID { return connection.fromRegionID }
+            return nil
+        })
+    }
+}
+
+public enum RegionProgressionService {
+    public static func isComplete(_ regionID: RegionID, in save: GameSaveSnapshot) -> Bool {
+        let adventureIDs = GameContent.region(regionID).adventureIDs
+        guard !adventureIDs.isEmpty else { return false }
+        return adventureIDs.allSatisfy { adventureID in
+            save.adventureProgress.first(where: { $0.adventureID == adventureID })?.completionCount ?? 0 > 0
+        }
+    }
+
+    public static func requirementIsMet(_ requirement: RegionUnlockRequirement, in save: GameSaveSnapshot) -> Bool {
+        switch requirement {
+        case .always:
+            true
+        case let .completeRegion(regionID):
+            isComplete(regionID, in: save)
+        case let .completeAnyRegion(regionIDs):
+            regionIDs.contains(where: { isComplete($0, in: save) })
+        case let .completeAdventure(adventureID):
+            (save.adventureProgress.first(where: { $0.adventureID == adventureID })?.completionCount ?? 0) > 0
+        case .futureRelease:
+            false
+        }
+    }
+
+    public static func state(for regionID: RegionID, in save: GameSaveSnapshot) -> RegionMapState {
+        let definition = GameContent.region(regionID)
+        if isComplete(regionID, in: save) { return .completed }
+        if definition.adventureIDs.contains(where: { adventureID in
+            save.adventureProgress.first(where: { $0.adventureID == adventureID })?.active == true
+        }) {
+            return .active
+        }
+        switch definition.futureContentState {
+        case .available:
+            return requirementIsMet(definition.unlockRequirement, in: save) ? .unlocked : .locked
+        case .locked:
+            return .locked
+        case .hinted:
+            return .future
+        case .futureRelease:
+            if regionID == .northernPass, !isComplete(.winterwilds, in: save) { return .inaccessible }
+            return .future
+        }
+    }
+
+    public static func connectionState(
+        for connection: RegionConnectionDefinition,
+        in save: GameSaveSnapshot
+    ) -> RegionConnectionState {
+        if case .always = connection.unlockRequirement { return .available }
+        if requirementIsMet(connection.unlockRequirement, in: save) { return .revealedFuture }
+        if connection.unlockRequirement == .futureRelease { return .future }
+        return .locked
+    }
+}
+
+public enum RouteProgressService {
+    public static func progressFraction(for progress: AdventureProgress, definition: AdventureDefinition) -> Double {
+        guard definition.requiredDistanceMeters > 0 else { return 1 }
+        return min(1, max(0, progress.accumulatedDistanceMeters / definition.requiredDistanceMeters))
+    }
+
+    public static func nodeState(for adventureID: AdventureID, in save: GameSaveSnapshot) -> RouteNodeState {
+        guard let progress = save.adventureProgress.first(where: { $0.adventureID == adventureID }) else { return .locked }
+        if progress.active { return .active }
+        if progress.completionCount > 0 { return .replayable }
+        if progress.unlocked { return .available }
+        return .locked
+    }
+
+    public static func interpolate(
+        from start: NormalizedMapPoint,
+        to end: NormalizedMapPoint,
+        progress: Double
+    ) -> NormalizedMapPoint {
+        let fraction = min(1, max(0, progress))
+        if fraction == 0 { return start }
+        if fraction == 1 { return end }
+        return NormalizedMapPoint(
+            x: start.x + (end.x - start.x) * fraction,
+            y: start.y + (end.y - start.y) * fraction
+        )
+    }
+
+    public static func markerPosition(
+        for adventureID: AdventureID,
+        progress: Double,
+        route: RouteMapDefinition = GameContent.winterwildsRoute
+    ) -> NormalizedMapPoint? {
+        guard let segment = route.segments.first(where: { $0.adventureID == adventureID }) else { return nil }
+        let start = GameContent.routeNode(segment.fromNodeID).normalizedMapPosition
+        let end = GameContent.routeNode(segment.toNodeID).normalizedMapPosition
+        return interpolate(from: start, to: end, progress: progress)
+    }
+
+    public static func expeditionMarkerPosition(
+        in save: GameSaveSnapshot,
+        route: RouteMapDefinition = GameContent.winterwildsRoute
+    ) -> NormalizedMapPoint {
+        if let activeID = save.activeAdventureID,
+           let progress = save.adventureProgress.first(where: { $0.adventureID == activeID }),
+           let position = markerPosition(
+               for: activeID,
+               progress: progressFraction(for: progress, definition: GameContent.adventure(activeID)),
+               route: route
+           ) {
+            return position
+        }
+        if RegionProgressionService.isComplete(route.regionID, in: save) {
+            return GameContent.routeNode(route.completionLandmarkID).normalizedMapPosition
+        }
+        return GameContent.routeNode(route.entryNodeID).normalizedMapPosition
+    }
+}
+
+public enum GameSaveMigration {
+    public static func reconciled(_ snapshot: GameSaveSnapshot) -> GameSaveSnapshot {
+        var migrated = snapshot
+        migrated.unlockedRegions.formUnion([.hearthwood, .winterwilds])
+        if RegionProgressionService.isComplete(.winterwilds, in: migrated) {
+            migrated.unlockedHomeAreas.insert(.winterHaven)
+        }
+        return migrated
+    }
+}
+
 public struct AdventureAdvanceResult: Equatable, Sendable {
     public var completedAdventureIDs: [AdventureID] = []
     public var newlyUnlockedAdventureIDs: [AdventureID] = []
@@ -166,7 +358,8 @@ public enum AdventureProgressEngine {
                 }
             }
 
-            if save.adventureProgress.allSatisfy({ $0.completionCount > 0 }) {
+            if RegionProgressionService.isComplete(.winterwilds, in: save) {
+                save.unlockedRegions.insert(.winterwilds)
                 let wasNew = save.unlockedHomeAreas.insert(.winterHaven).inserted
                 result.unlockedWinterHaven = wasNew
             }

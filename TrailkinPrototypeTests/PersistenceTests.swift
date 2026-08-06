@@ -39,6 +39,34 @@ final class PersistenceTests: XCTestCase {
         XCTAssertEqual(reloaded.inventoryQuantity(.stick), 7)
         XCTAssertTrue(reloaded.blueprintUnlocks.contains(.winterBedBlueprint))
         XCTAssertTrue(reloaded.denObjects.first(where: { $0.objectID == .mossyWaterHole })?.built == true)
+        XCTAssertTrue(reloaded.unlockedRegions.contains(.hearthwood))
+        XCTAssertEqual(RegionProgressionService.state(for: .hearthwood, in: reloaded), .unlocked)
+    }
+
+    func testLegacyCompletedWinterwildsReloadDerivesMapAndHomeState() throws {
+        let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
+        let container = try ModelContainer(for: GameSaveRecord.self, configurations: configuration)
+        let repository = SwiftDataGameSaveRepository(context: ModelContext(container))
+
+        var legacy = GameSaveSnapshot.fresh()
+        legacy.unlockedRegions = [.winterwilds]
+        legacy.unlockedHomeAreas = [.greatTreeDen]
+        legacy.playerCompanion.totalBondPoints = 9_999
+        legacy.addInventory(.frostCrystal, quantity: 2)
+        for index in legacy.adventureProgress.indices {
+            legacy.adventureProgress[index].completionCount = 1
+            legacy.adventureProgress[index].completionState = .complete
+            legacy.adventureProgress[index].active = false
+        }
+        try repository.save(legacy)
+
+        let reloaded = repository.loadOrCreate()
+        XCTAssertTrue(reloaded.unlockedRegions.isSuperset(of: [.hearthwood, .winterwilds]))
+        XCTAssertTrue(reloaded.unlockedHomeAreas.contains(.winterHaven))
+        XCTAssertEqual(RegionProgressionService.state(for: .winterwilds, in: reloaded), .completed)
+        XCTAssertEqual(reloaded.playerCompanion.totalBondPoints, 9_999)
+        XCTAssertEqual(reloaded.inventoryQuantity(.frostCrystal), 2)
+        XCTAssertEqual(reloaded.adventureProgress, legacy.adventureProgress)
     }
 
     func testCorruptPayloadRecoversToFreshSave() throws {

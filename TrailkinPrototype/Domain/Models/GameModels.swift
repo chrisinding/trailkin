@@ -6,7 +6,107 @@ public enum AdventureID: String, Codable, CaseIterable, Sendable {
     case snowlinePath, frozenPines, frostpeakAscent
 }
 
-public enum RegionID: String, Codable, CaseIterable, Sendable { case winterwilds }
+public enum RegionID: String, Codable, CaseIterable, Sendable {
+    case hearthwood
+    case winterwilds
+    case greenwayCrossing
+    case ambercoast
+    case northernPass
+    case westernHarbor
+    case riverlands
+    case sunwardGrove
+    case mistboundIsles
+}
+
+public enum WorldMapID: String, Codable, CaseIterable, Sendable { case firstLand }
+public enum RouteMapID: String, Codable, CaseIterable, Sendable { case winterwilds }
+public enum RouteNodeID: String, Codable, CaseIterable, Sendable {
+    case hearthwoodRoad
+    case snowlinePath
+    case frozenPines
+    case frostpeakAscent
+}
+
+public enum RegionBiome: String, Codable, CaseIterable, Sendable {
+    case woodland, winter, meadow, marsh, coast, mountain, jungle, desert, ruins, ocean
+}
+
+public enum RegionConnectionType: String, Codable, CaseIterable, Sendable {
+    case road, trail, mountainPass, bridge, seaRoute, tunnel
+}
+
+public enum FutureContentState: String, Codable, CaseIterable, Sendable {
+    case available, locked, hinted, futureRelease
+}
+
+public enum RegionPathStyle: String, Codable, CaseIterable, Sendable {
+    case forestRoad, meadowRoad, coastalTrail, snowTrail, mountainPass, brokenRoad, foggySeaRoute
+}
+
+public enum LockedPathAppearance: String, Codable, CaseIterable, Sendable {
+    case faded, broken, fog, lockedGate, incompleteBridge, cloudCover, unlitSignpost
+}
+
+public enum RegionUnlockRequirement: Codable, Equatable, Sendable {
+    case always
+    case completeRegion(RegionID)
+    case completeAnyRegion([RegionID])
+    case completeAdventure(AdventureID)
+    case futureRelease
+}
+
+public enum RegionMapState: String, Codable, CaseIterable, Sendable {
+    case unlocked, active, completed, locked, inaccessible, future
+
+    public var accessibleDescription: String {
+        switch self {
+        case .unlocked: "Available"
+        case .active: "Current expedition"
+        case .completed: "Completed, replay available"
+        case .locked: "Locked"
+        case .inaccessible: "Inaccessible"
+        case .future: "Future journey"
+        }
+    }
+}
+
+public enum RegionConnectionState: String, Codable, CaseIterable, Sendable {
+    case available, locked, future, revealedFuture
+}
+
+public enum RouteNodeState: String, Codable, CaseIterable, Sendable {
+    case locked, available, active, complete, replayable
+
+    public var accessibleDescription: String {
+        switch self {
+        case .locked: "Locked"
+        case .available: "Available"
+        case .active: "Active"
+        case .complete: "Complete"
+        case .replayable: "Complete, replay available"
+        }
+    }
+}
+
+public struct NormalizedMapPoint: Codable, Equatable, Sendable {
+    public let x: Double
+    public let y: Double
+
+    public init(x: Double, y: Double) {
+        self.x = x
+        self.y = y
+    }
+}
+
+public struct MapContentBounds: Codable, Equatable, Sendable {
+    public let width: Double
+    public let height: Double
+
+    public init(width: Double, height: Double) {
+        self.width = width
+        self.height = height
+    }
+}
 public enum HomeAreaID: String, Codable, CaseIterable, Sendable { case greatTreeDen, winterHaven }
 
 public enum ItemID: String, Codable, CaseIterable, Sendable {
@@ -71,12 +171,174 @@ public struct PlayerCompanion: Codable, Equatable, Sendable {
     }
 }
 
-public struct RegionDefinition: Codable, Equatable, Sendable {
+public struct WorldMapDefinition: Codable, Equatable, Sendable, Identifiable {
+    public let id: WorldMapID
+    public let name: String
+    public let regionIDs: [RegionID]
+    public let startingRegionID: RegionID
+    public let initialCameraPosition: NormalizedMapPoint
+    public let contentBounds: MapContentBounds
+
+    public init(
+        id: WorldMapID,
+        name: String,
+        regionIDs: [RegionID],
+        startingRegionID: RegionID,
+        initialCameraPosition: NormalizedMapPoint,
+        contentBounds: MapContentBounds
+    ) {
+        self.id = id
+        self.name = name
+        self.regionIDs = regionIDs
+        self.startingRegionID = startingRegionID
+        self.initialCameraPosition = initialCameraPosition
+        self.contentBounds = contentBounds
+    }
+}
+
+public struct RegionDefinition: Codable, Equatable, Sendable, Identifiable {
     public let id: RegionID
     public let name: String
     public let description: String
+    public let biome: RegionBiome
+    public let normalizedMapPosition: NormalizedMapPoint
+    public let connectedRegionIDs: [RegionID]
+    public let unlockRequirement: RegionUnlockRequirement
+    public let routeDefinitionID: RouteMapID?
+    public let denExpansionID: HomeAreaID?
+    public let placeholderAppearance: String
+    public let futureContentState: FutureContentState
     public let adventureIDs: [AdventureID]
-    public let unlockedHomeAreaID: HomeAreaID
+
+    public init(
+        id: RegionID,
+        name: String,
+        description: String,
+        biome: RegionBiome,
+        normalizedMapPosition: NormalizedMapPoint,
+        connectedRegionIDs: [RegionID],
+        unlockRequirement: RegionUnlockRequirement,
+        routeDefinitionID: RouteMapID?,
+        denExpansionID: HomeAreaID?,
+        placeholderAppearance: String,
+        futureContentState: FutureContentState,
+        adventureIDs: [AdventureID]
+    ) {
+        self.id = id
+        self.name = name
+        self.description = description
+        self.biome = biome
+        self.normalizedMapPosition = normalizedMapPosition
+        self.connectedRegionIDs = connectedRegionIDs
+        self.unlockRequirement = unlockRequirement
+        self.routeDefinitionID = routeDefinitionID
+        self.denExpansionID = denExpansionID
+        self.placeholderAppearance = placeholderAppearance
+        self.futureContentState = futureContentState
+        self.adventureIDs = adventureIDs
+    }
+}
+
+public struct RegionConnectionDefinition: Codable, Equatable, Sendable, Identifiable {
+    public let id: String
+    public let fromRegionID: RegionID
+    public let toRegionID: RegionID
+    public let visualPathStyle: RegionPathStyle
+    public let lockedAppearance: LockedPathAppearance
+    public let connectionType: RegionConnectionType
+    public let bidirectional: Bool
+    public let unlockRequirement: RegionUnlockRequirement
+
+    public init(
+        id: String,
+        fromRegionID: RegionID,
+        toRegionID: RegionID,
+        visualPathStyle: RegionPathStyle,
+        lockedAppearance: LockedPathAppearance,
+        connectionType: RegionConnectionType,
+        bidirectional: Bool,
+        unlockRequirement: RegionUnlockRequirement
+    ) {
+        self.id = id
+        self.fromRegionID = fromRegionID
+        self.toRegionID = toRegionID
+        self.visualPathStyle = visualPathStyle
+        self.lockedAppearance = lockedAppearance
+        self.connectionType = connectionType
+        self.bidirectional = bidirectional
+        self.unlockRequirement = unlockRequirement
+    }
+
+    public var isValid: Bool { fromRegionID != toRegionID }
+
+    public func connects(_ first: RegionID, _ second: RegionID) -> Bool {
+        (fromRegionID == first && toRegionID == second) ||
+        (bidirectional && fromRegionID == second && toRegionID == first)
+    }
+}
+
+public struct RouteNodeDefinition: Codable, Equatable, Sendable, Identifiable {
+    public let id: RouteNodeID
+    public let name: String
+    public let normalizedMapPosition: NormalizedMapPoint
+    public let adventureID: AdventureID?
+    public let placeholderAppearance: String
+
+    public init(
+        id: RouteNodeID,
+        name: String,
+        normalizedMapPosition: NormalizedMapPoint,
+        adventureID: AdventureID?,
+        placeholderAppearance: String
+    ) {
+        self.id = id
+        self.name = name
+        self.normalizedMapPosition = normalizedMapPosition
+        self.adventureID = adventureID
+        self.placeholderAppearance = placeholderAppearance
+    }
+}
+
+public struct RouteSegmentDefinition: Codable, Equatable, Sendable, Identifiable {
+    public let id: String
+    public let fromNodeID: RouteNodeID
+    public let toNodeID: RouteNodeID
+    public let adventureID: AdventureID
+
+    public init(id: String, fromNodeID: RouteNodeID, toNodeID: RouteNodeID, adventureID: AdventureID) {
+        self.id = id
+        self.fromNodeID = fromNodeID
+        self.toNodeID = toNodeID
+        self.adventureID = adventureID
+    }
+}
+
+public struct RouteMapDefinition: Codable, Equatable, Sendable, Identifiable {
+    public let id: RouteMapID
+    public let regionID: RegionID
+    public let routeNodeIDs: [RouteNodeID]
+    public let entryNodeID: RouteNodeID
+    public let completionLandmarkID: RouteNodeID
+    public let segments: [RouteSegmentDefinition]
+    public let contentBounds: MapContentBounds
+
+    public init(
+        id: RouteMapID,
+        regionID: RegionID,
+        routeNodeIDs: [RouteNodeID],
+        entryNodeID: RouteNodeID,
+        completionLandmarkID: RouteNodeID,
+        segments: [RouteSegmentDefinition],
+        contentBounds: MapContentBounds
+    ) {
+        self.id = id
+        self.regionID = regionID
+        self.routeNodeIDs = routeNodeIDs
+        self.entryNodeID = entryNodeID
+        self.completionLandmarkID = completionLandmarkID
+        self.segments = segments
+        self.contentBounds = contentBounds
+    }
 }
 
 public struct AdventureDefinition: Codable, Equatable, Sendable, Identifiable {
@@ -199,7 +461,7 @@ public struct GameSaveSnapshot: Codable, Equatable, Sendable {
         playerCompanion: PlayerCompanion = PlayerCompanion(),
         lifetimeWalkingDistanceMeters: Double = 0,
         adventureProgress: [AdventureProgress],
-        unlockedRegions: Set<RegionID> = [.winterwilds],
+        unlockedRegions: Set<RegionID> = [.hearthwood, .winterwilds],
         unlockedHomeAreas: Set<HomeAreaID> = [.greatTreeDen],
         inventory: [InventoryEntry] = [],
         blueprintUnlocks: Set<ItemID> = [],

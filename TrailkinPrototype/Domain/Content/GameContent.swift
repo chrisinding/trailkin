@@ -9,12 +9,190 @@ public enum GameContent {
         bondRanks: ["New Friend", "Walking Buddy", "Trusted Trailmate", "Best Friend", "Kindred Spirit"]
     )
 
+    // Provisional world names stay centralized so narrative changes do not leak into scenes.
+    public static let greenwayCrossingName = "Greenway Crossing"
+    public static let ambercoastName = "Ambercoast"
+
+    public static let hearthwood = RegionDefinition(
+        id: .hearthwood,
+        name: "Hearthwood",
+        description: "A welcoming old forest of clearings, streams, and winding roads surrounding the Great Tree Den.",
+        biome: .woodland,
+        normalizedMapPosition: .init(x: 0.36, y: 0.52),
+        connectedRegionIDs: [.winterwilds, .greenwayCrossing, .ambercoast, .westernHarbor],
+        unlockRequirement: .always,
+        routeDefinitionID: nil,
+        denExpansionID: .greatTreeDen,
+        placeholderAppearance: "great tree, dense green canopy, river bridge, forest crossroads",
+        futureContentState: .available,
+        adventureIDs: []
+    )
+
     public static let winterwilds = RegionDefinition(
         id: .winterwilds,
         name: "Winterwilds",
         description: "Snow-soft trails, silver pines, and a warm light waiting beyond the frost.",
-        adventureIDs: [.snowlinePath, .frozenPines, .frostpeakAscent],
-        unlockedHomeAreaID: .winterHaven
+        biome: .winter,
+        normalizedMapPosition: .init(x: 0.68, y: 0.57),
+        connectedRegionIDs: [.hearthwood, .northernPass],
+        unlockRequirement: .always,
+        routeDefinitionID: .winterwilds,
+        denExpansionID: .winterHaven,
+        placeholderAppearance: "snowline, frozen pines, blue-white mountain trail",
+        futureContentState: .available,
+        adventureIDs: [.snowlinePath, .frozenPines, .frostpeakAscent]
+    )
+
+    public static let greenwayCrossing = RegionDefinition(
+        id: .greenwayCrossing,
+        name: greenwayCrossingName,
+        description: "A gentle southern crossing where one road will eventually divide into several new journeys.",
+        biome: .meadow,
+        normalizedMapPosition: .init(x: 0.45, y: 0.28),
+        connectedRegionIDs: [.hearthwood, .ambercoast, .riverlands, .sunwardGrove],
+        unlockRequirement: .futureRelease,
+        routeDefinitionID: nil,
+        denExpansionID: nil,
+        placeholderAppearance: "meadow gate, low bridge, three unlit signposts",
+        futureContentState: .locked,
+        adventureIDs: []
+    )
+
+    public static let ambercoast = RegionDefinition(
+        id: .ambercoast,
+        name: ambercoastName,
+        description: "Wind-shaped trees and grassy cliffs overlook beaches, caves, and a distant lighthouse.",
+        biome: .coast,
+        normalizedMapPosition: .init(x: 0.18, y: 0.27),
+        connectedRegionIDs: [.hearthwood, .greenwayCrossing, .westernHarbor],
+        unlockRequirement: .completeAnyRegion([.hearthwood, .greenwayCrossing]),
+        routeDefinitionID: nil,
+        denExpansionID: nil,
+        placeholderAppearance: "amber cliffs, lighthouse, beach and sea caves",
+        futureContentState: .locked,
+        adventureIDs: []
+    )
+
+    public static let northernPass = RegionDefinition(
+        id: .northernPass,
+        name: "Northern Pass",
+        description: "A frozen gate beyond Frostpeak. The road is visible, but the territory beyond remains unnamed.",
+        biome: .mountain,
+        normalizedMapPosition: .init(x: 0.57, y: 0.87),
+        connectedRegionIDs: [.winterwilds],
+        unlockRequirement: .completeRegion(.winterwilds),
+        routeDefinitionID: nil,
+        denExpansionID: nil,
+        placeholderAppearance: "blocked pass, watchtower and cloud-covered gate",
+        futureContentState: .futureRelease,
+        adventureIDs: []
+    )
+
+    public static let westernHarbor = RegionDefinition(
+        id: .westernHarbor,
+        name: "Western Harbor",
+        description: "A broken pier and unlit harbor face a fog-covered sea route.",
+        biome: .coast,
+        normalizedMapPosition: .init(x: 0.095, y: 0.48),
+        connectedRegionIDs: [.hearthwood, .ambercoast, .mistboundIsles],
+        unlockRequirement: .futureRelease,
+        routeDefinitionID: nil,
+        denExpansionID: nil,
+        placeholderAppearance: "broken pier, beached rowboat, ship silhouette in fog",
+        futureContentState: .futureRelease,
+        adventureIDs: []
+    )
+
+    public static let riverlands = RegionDefinition(
+        id: .riverlands,
+        name: "Riverlands Beyond",
+        description: "A southern road fades among broad rivers and half-seen ruins.",
+        biome: .marsh,
+        normalizedMapPosition: .init(x: 0.45, y: 0.07),
+        connectedRegionIDs: [.greenwayCrossing],
+        unlockRequirement: .futureRelease,
+        routeDefinitionID: nil,
+        denExpansionID: nil,
+        placeholderAppearance: "distant wetland silhouette and ruined arch",
+        futureContentState: .hinted,
+        adventureIDs: []
+    )
+
+    public static let sunwardGrove = RegionDefinition(
+        id: .sunwardGrove,
+        name: "Sunward Wilds",
+        description: "A warm southeastern forest glimpsed beyond the crossing.",
+        biome: .jungle,
+        normalizedMapPosition: .init(x: 0.72, y: 0.13),
+        connectedRegionIDs: [.greenwayCrossing],
+        unlockRequirement: .futureRelease,
+        routeDefinitionID: nil,
+        denExpansionID: nil,
+        placeholderAppearance: "warm forest canopy behind gold mist",
+        futureContentState: .hinted,
+        adventureIDs: []
+    )
+
+    public static let mistboundIsles = RegionDefinition(
+        id: .mistboundIsles,
+        name: "Mistbound Sea",
+        description: "Only the outline of an island can be seen beyond the western fog.",
+        biome: .ocean,
+        normalizedMapPosition: .init(x: 0.015, y: 0.64),
+        connectedRegionIDs: [.westernHarbor],
+        unlockRequirement: .futureRelease,
+        routeDefinitionID: nil,
+        denExpansionID: nil,
+        placeholderAppearance: "island and ship silhouettes behind sea fog",
+        futureContentState: .hinted,
+        adventureIDs: []
+    )
+
+    public static let regions: [RegionDefinition] = [
+        hearthwood, winterwilds, greenwayCrossing, ambercoast, northernPass,
+        westernHarbor, riverlands, sunwardGrove, mistboundIsles
+    ]
+
+    public static let worldMap = WorldMapDefinition(
+        id: .firstLand,
+        name: "The First Land",
+        regionIDs: regions.map(\.id),
+        startingRegionID: .hearthwood,
+        initialCameraPosition: .init(x: 0.40, y: 0.52),
+        contentBounds: .init(width: 900, height: 1_200)
+    )
+
+    public static let regionConnections: [RegionConnectionDefinition] = [
+        .init(id: "hearthwood-winterwilds", fromRegionID: .hearthwood, toRegionID: .winterwilds, visualPathStyle: .forestRoad, lockedAppearance: .unlitSignpost, connectionType: .road, bidirectional: true, unlockRequirement: .always),
+        .init(id: "hearthwood-greenway", fromRegionID: .hearthwood, toRegionID: .greenwayCrossing, visualPathStyle: .meadowRoad, lockedAppearance: .lockedGate, connectionType: .road, bidirectional: true, unlockRequirement: .futureRelease),
+        .init(id: "hearthwood-ambercoast", fromRegionID: .hearthwood, toRegionID: .ambercoast, visualPathStyle: .coastalTrail, lockedAppearance: .broken, connectionType: .trail, bidirectional: true, unlockRequirement: .futureRelease),
+        .init(id: "greenway-ambercoast", fromRegionID: .greenwayCrossing, toRegionID: .ambercoast, visualPathStyle: .coastalTrail, lockedAppearance: .faded, connectionType: .trail, bidirectional: true, unlockRequirement: .completeRegion(.greenwayCrossing)),
+        .init(id: "greenway-riverlands", fromRegionID: .greenwayCrossing, toRegionID: .riverlands, visualPathStyle: .brokenRoad, lockedAppearance: .cloudCover, connectionType: .bridge, bidirectional: true, unlockRequirement: .completeRegion(.greenwayCrossing)),
+        .init(id: "greenway-sunward", fromRegionID: .greenwayCrossing, toRegionID: .sunwardGrove, visualPathStyle: .brokenRoad, lockedAppearance: .fog, connectionType: .trail, bidirectional: true, unlockRequirement: .completeRegion(.greenwayCrossing)),
+        .init(id: "winterwilds-northern-pass", fromRegionID: .winterwilds, toRegionID: .northernPass, visualPathStyle: .mountainPass, lockedAppearance: .lockedGate, connectionType: .mountainPass, bidirectional: true, unlockRequirement: .completeRegion(.winterwilds)),
+        .init(id: "hearthwood-harbor", fromRegionID: .hearthwood, toRegionID: .westernHarbor, visualPathStyle: .coastalTrail, lockedAppearance: .broken, connectionType: .trail, bidirectional: true, unlockRequirement: .futureRelease),
+        .init(id: "harbor-mistbound-sea", fromRegionID: .westernHarbor, toRegionID: .mistboundIsles, visualPathStyle: .foggySeaRoute, lockedAppearance: .fog, connectionType: .seaRoute, bidirectional: true, unlockRequirement: .futureRelease)
+    ]
+
+    public static let winterwildsRouteNodes: [RouteNodeDefinition] = [
+        .init(id: .hearthwoodRoad, name: "Hearthwood Road", normalizedMapPosition: .init(x: 0.12, y: 0.13), adventureID: nil, placeholderAppearance: "forest road entrance"),
+        .init(id: .snowlinePath, name: "Snowline Path", normalizedMapPosition: .init(x: 0.40, y: 0.24), adventureID: .snowlinePath, placeholderAppearance: "first snow signpost and bridge"),
+        .init(id: .frozenPines, name: "The Frozen Pines", normalizedMapPosition: .init(x: 0.68, y: 0.51), adventureID: .frozenPines, placeholderAppearance: "dense silver pine camp"),
+        .init(id: .frostpeakAscent, name: "Frostpeak Summit", normalizedMapPosition: .init(x: 0.57, y: 0.88), adventureID: .frostpeakAscent, placeholderAppearance: "summit gate and blue-fire overlook")
+    ]
+
+    public static let winterwildsRoute = RouteMapDefinition(
+        id: .winterwilds,
+        regionID: .winterwilds,
+        routeNodeIDs: winterwildsRouteNodes.map(\.id),
+        entryNodeID: .hearthwoodRoad,
+        completionLandmarkID: .frostpeakAscent,
+        segments: [
+            .init(id: "snowline-segment", fromNodeID: .hearthwoodRoad, toNodeID: .snowlinePath, adventureID: .snowlinePath),
+            .init(id: "frozen-pines-segment", fromNodeID: .snowlinePath, toNodeID: .frozenPines, adventureID: .frozenPines),
+            .init(id: "frostpeak-segment", fromNodeID: .frozenPines, toNodeID: .frostpeakAscent, adventureID: .frostpeakAscent)
+        ],
+        contentBounds: .init(width: 760, height: 1_100)
     )
 
     public static let adventures: [AdventureDefinition] = [
@@ -99,6 +277,20 @@ public enum GameContent {
         adventures.first(where: { $0.id == id }) ?? adventures[0]
     }
 
+    public static func region(_ id: RegionID) -> RegionDefinition {
+        regions.first(where: { $0.id == id }) ?? hearthwood
+    }
+
+    public static func routeMap(_ id: RouteMapID) -> RouteMapDefinition {
+        switch id {
+        case .winterwilds: winterwildsRoute
+        }
+    }
+
+    public static func routeNode(_ id: RouteNodeID) -> RouteNodeDefinition {
+        winterwildsRouteNodes.first(where: { $0.id == id }) ?? winterwildsRouteNodes[0]
+    }
+
     public static func item(_ id: ItemID) -> ItemDefinition {
         items.first(where: { $0.id == id }) ?? items[0]
     }
@@ -107,4 +299,3 @@ public enum GameContent {
         denObjects.first(where: { $0.id == id }) ?? denObjects[0]
     }
 }
-

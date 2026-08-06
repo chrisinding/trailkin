@@ -62,8 +62,9 @@ final class SwiftDataGameSaveRepository: GameSaveRepositoryProtocol {
     }
 
     private func migrate(_ snapshot: GameSaveSnapshot) -> GameSaveSnapshot {
-        // Versioned migrations are intentionally kept at the persistence boundary.
-        snapshot
+        // Map state is derived from the existing adventure chain. Version 1 remains
+        // readable; this reconciliation only supplies new derived defaults.
+        GameSaveMigration.reconciled(snapshot)
     }
 
     static func inMemory() throws -> (ModelContainer, SwiftDataGameSaveRepository) {

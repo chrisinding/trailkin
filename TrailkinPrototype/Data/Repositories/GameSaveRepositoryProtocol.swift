@@ -12,7 +12,7 @@ final class InMemoryGameSaveRepository: GameSaveRepositoryProtocol {
     private var snapshot: GameSaveSnapshot
 
     init(snapshot: GameSaveSnapshot = .fresh()) {
-        self.snapshot = snapshot
+        self.snapshot = GameSaveMigration.reconciled(snapshot)
     }
 
     func loadOrCreate() -> GameSaveSnapshot { snapshot }
@@ -26,4 +26,3 @@ final class InMemoryGameSaveRepository: GameSaveRepositoryProtocol {
         return snapshot
     }
 }
-

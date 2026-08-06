@@ -26,11 +26,15 @@
 		A10000000000000000000012 /* PlaceholderPixelArtFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000012 /* PlaceholderPixelArtFactory.swift */; };
 		A10000000000000000000013 /* DenScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000013 /* DenScene.swift */; };
 		A10000000000000000000014 /* GameSaveRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000014 /* GameSaveRepositoryProtocol.swift */; };
+		A10000000000000000000015 /* PlaceholderMapArtFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000015 /* PlaceholderMapArtFactory.swift */; };
+		A10000000000000000000016 /* WorldMapScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000016 /* WorldMapScene.swift */; };
+		A10000000000000000000017 /* RegionalRouteScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000017 /* RegionalRouteScene.swift */; };
 		A20000000000000000000001 /* AdventureProgressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* AdventureProgressionTests.swift */; };
 		A20000000000000000000002 /* BondAndDayPhaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* BondAndDayPhaseTests.swift */; };
 		A20000000000000000000003 /* DenConstructionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000003 /* DenConstructionTests.swift */; };
 		A20000000000000000000004 /* LootGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000004 /* LootGeneratorTests.swift */; };
 		A20000000000000000000005 /* PersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000005 /* PersistenceTests.swift */; };
+		A20000000000000000000006 /* WorldMapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000006 /* WorldMapTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -58,11 +62,15 @@
 		B10000000000000000000012 /* PlaceholderPixelArtFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpriteKit/PlaceholderArt/PlaceholderPixelArtFactory.swift; sourceTree = "<group>"; };
 		B10000000000000000000013 /* DenScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpriteKit/Scenes/DenScene.swift; sourceTree = "<group>"; };
 		B10000000000000000000014 /* GameSaveRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Data/Repositories/GameSaveRepositoryProtocol.swift; sourceTree = "<group>"; };
+		B10000000000000000000015 /* PlaceholderMapArtFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpriteKit/PlaceholderArt/PlaceholderMapArtFactory.swift; sourceTree = "<group>"; };
+		B10000000000000000000016 /* WorldMapScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpriteKit/Scenes/WorldMapScene.swift; sourceTree = "<group>"; };
+		B10000000000000000000017 /* RegionalRouteScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpriteKit/Scenes/RegionalRouteScene.swift; sourceTree = "<group>"; };
 		B20000000000000000000001 /* AdventureProgressionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdventureProgressionTests.swift; sourceTree = "<group>"; };
 		B20000000000000000000002 /* BondAndDayPhaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BondAndDayPhaseTests.swift; sourceTree = "<group>"; };
 		B20000000000000000000003 /* DenConstructionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DenConstructionTests.swift; sourceTree = "<group>"; };
 		B20000000000000000000004 /* LootGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LootGeneratorTests.swift; sourceTree = "<group>"; };
 		B20000000000000000000005 /* PersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTests.swift; sourceTree = "<group>"; };
+		B20000000000000000000006 /* WorldMapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorldMapTests.swift; sourceTree = "<group>"; };
 		B30000000000000000000001 /* TrailkinPrototype.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TrailkinPrototype.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B30000000000000000000002 /* TrailkinPrototypeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrailkinPrototypeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -93,13 +101,16 @@
 				B10000000000000000000010, B10000000000000000000011, B10000000000000000000012,
 				B10000000000000000000013,
 				B10000000000000000000014,
+				B10000000000000000000015,
+				B10000000000000000000016,
+				B10000000000000000000017,
 			);
 			path = TrailkinPrototype;
 			sourceTree = "<group>";
 		};
 		E10000000000000000000003 /* TrailkinPrototypeTests */ = {
 			isa = PBXGroup;
-			children = (B20000000000000000000001, B20000000000000000000002, B20000000000000000000003, B20000000000000000000004, B20000000000000000000005);
+			children = (B20000000000000000000001, B20000000000000000000002, B20000000000000000000003, B20000000000000000000004, B20000000000000000000005, B20000000000000000000006);
 			path = TrailkinPrototypeTests;
 			sourceTree = "<group>";
 		};
@@ -178,12 +189,15 @@
 				A10000000000000000000010, A10000000000000000000011, A10000000000000000000012,
 				A10000000000000000000013,
 				A10000000000000000000014,
+				A10000000000000000000015,
+				A10000000000000000000016,
+				A10000000000000000000017,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		C30000000000000000000002 = {
 			isa = PBXSourcesBuildPhase; buildActionMask = 2147483647;
-			files = (A20000000000000000000001, A20000000000000000000002, A20000000000000000000003, A20000000000000000000004, A20000000000000000000005);
+			files = (A20000000000000000000001, A20000000000000000000002, A20000000000000000000003, A20000000000000000000004, A20000000000000000000005, A20000000000000000000006);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
