@@ -44,7 +44,7 @@ final class RegionalRouteScene: SKScene {
 
     init(
         definition: RouteMapDefinition = GameContent.winterwildsRoute,
-        art: any MapAssetProviding = PlaceholderMapArtFactory(),
+        art: any MapAssetProviding = MapArtProviderFactory.configured(),
         size: CGSize = CGSize(width: 390, height: 720)
     ) {
         self.definition = definition
@@ -134,27 +134,20 @@ final class RegionalRouteScene: SKScene {
     private func addSummitPresentation() {
         let completionPoint = point(for: GameContent.routeNode(definition.completionLandmarkID).normalizedMapPosition)
         if renderState.regionCompleted {
-            let emblem = SKLabelNode(text: "✓ WINTERWILDS")
-            emblem.fontName = "Menlo-Bold"
-            emblem.fontSize = 18
-            emblem.fontColor = .systemGreen
-            emblem.position = CGPoint(x: completionPoint.x, y: completionPoint.y + 72)
+            let emblem = SKLabelNode(text: "WINTERWILDS COMPLETE")
+            emblem.fontName = "AvenirNextCondensed-Bold"
+            emblem.fontSize = 13
+            emblem.fontColor = SKColor(red: 0.84, green: 0.96, blue: 0.90, alpha: 1)
+            emblem.position = CGPoint(x: completionPoint.x, y: completionPoint.y + 68)
             emblem.zPosition = 32
             contentRoot.addChild(emblem)
         }
         if renderState.northernRoadRevealed {
-            let road = SKShapeNode(rectOf: CGSize(width: 9, height: 150))
-            road.fillColor = SKColor(red: 0.91, green: 0.63, blue: 0.24, alpha: 0.82)
-            road.strokeColor = .clear
-            road.position = CGPoint(x: completionPoint.x - 12, y: completionPoint.y + 105)
-            road.zRotation = -0.12
-            road.zPosition = 6
-            contentRoot.addChild(road)
-            let future = SKLabelNode(text: "◇ Future northern journey")
-            future.fontName = "Menlo-Bold"
-            future.fontSize = 13
-            future.fontColor = SKColor(white: 0.18, alpha: 0.82)
-            future.position = CGPoint(x: completionPoint.x - 38, y: completionPoint.y + 165)
+            let future = SKLabelNode(text: "Northern road revealed")
+            future.fontName = "AvenirNextCondensed-Bold"
+            future.fontSize = 12
+            future.fontColor = SKColor(red: 0.92, green: 0.72, blue: 0.31, alpha: 0.92)
+            future.position = CGPoint(x: completionPoint.x - 38, y: completionPoint.y + 94)
             future.zPosition = 32
             contentRoot.addChild(future)
         }
@@ -173,7 +166,14 @@ final class RegionalRouteScene: SKScene {
             marker.alpha = 0.45
             marker.run(.fadeAlpha(to: 1, duration: 0.16), withKey: "marker-progress")
         } else {
-            marker.run(.move(to: target, duration: 0.55), withKey: "marker-progress")
+            marker.run(.group([
+                .move(to: target, duration: 0.55),
+                .sequence([
+                    .scale(to: 1.08, duration: 0.18),
+                    .scale(to: 0.96, duration: 0.17),
+                    .scale(to: 1.0, duration: 0.20)
+                ])
+            ]), withKey: "marker-progress")
         }
     }
 

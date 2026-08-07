@@ -98,6 +98,102 @@ public struct NormalizedMapPoint: Codable, Equatable, Sendable {
     }
 }
 
+/// Presentation-only geography used to make broad illustrated regions tappable.
+/// These polygons never participate in progression, persistence, or world graph rules.
+public struct RegionHitAreaDefinition: Codable, Equatable, Sendable, Identifiable {
+    public var id: RegionID { regionID }
+    public let regionID: RegionID
+    public let normalizedPolygonPoints: [NormalizedMapPoint]
+    public let accessibilityAnchor: NormalizedMapPoint
+    public let selectionAnchor: NormalizedMapPoint
+    public let labelAnchor: NormalizedMapPoint
+
+    public init(
+        regionID: RegionID,
+        normalizedPolygonPoints: [NormalizedMapPoint],
+        accessibilityAnchor: NormalizedMapPoint,
+        selectionAnchor: NormalizedMapPoint,
+        labelAnchor: NormalizedMapPoint
+    ) {
+        self.regionID = regionID
+        self.normalizedPolygonPoints = normalizedPolygonPoints
+        self.accessibilityAnchor = accessibilityAnchor
+        self.selectionAnchor = selectionAnchor
+        self.labelAnchor = labelAnchor
+    }
+
+    public func contains(_ point: NormalizedMapPoint) -> Bool {
+        guard normalizedPolygonPoints.count >= 3 else { return false }
+        var isInside = false
+        var previous = normalizedPolygonPoints[normalizedPolygonPoints.count - 1]
+
+        for current in normalizedPolygonPoints {
+            if point.isOnSegment(from: previous, to: current) { return true }
+            let crossesHorizontalRay = (current.y > point.y) != (previous.y > point.y)
+            if crossesHorizontalRay {
+                let intersectionX = (previous.x - current.x) * (point.y - current.y)
+                    / (previous.y - current.y) + current.x
+                if point.x < intersectionX { isInside.toggle() }
+            }
+            previous = current
+        }
+        return isInside
+    }
+}
+
+public enum RegionHitAreaResolver {
+    public static func region(
+        at point: NormalizedMapPoint,
+        in definitions: [RegionHitAreaDefinition]
+    ) -> RegionID? {
+        definitions
+            .filter { $0.contains(point) }
+            .min { lhs, rhs in
+                point.squaredDistance(to: lhs.selectionAnchor) < point.squaredDistance(to: rhs.selectionAnchor)
+            }?
+            .regionID
+    }
+}
+
+public enum RegionSelectionDestination: Equatable, Sendable {
+    case greatTreeDen
+    case regionalMap(RouteMapID)
+    case information
+}
+
+public enum WorldMapNavigationPolicy {
+    public static func primaryDestination(
+        for region: RegionDefinition,
+        state: RegionMapState
+    ) -> RegionSelectionDestination {
+        if region.id == .hearthwood { return .greatTreeDen }
+        if let routeID = region.routeDefinitionID,
+           state != .locked,
+           state != .inaccessible,
+           state != .future {
+            return .regionalMap(routeID)
+        }
+        return .information
+    }
+}
+
+private extension NormalizedMapPoint {
+    func squaredDistance(to other: NormalizedMapPoint) -> Double {
+        let dx = x - other.x
+        let dy = y - other.y
+        return dx * dx + dy * dy
+    }
+
+    func isOnSegment(from start: NormalizedMapPoint, to end: NormalizedMapPoint) -> Bool {
+        let cross = (y - start.y) * (end.x - start.x) - (x - start.x) * (end.y - start.y)
+        guard abs(cross) <= 0.000_000_1 else { return false }
+        let dot = (x - start.x) * (end.x - start.x) + (y - start.y) * (end.y - start.y)
+        guard dot >= 0 else { return false }
+        let lengthSquared = start.squaredDistance(to: end)
+        return dot <= lengthSquared
+    }
+}
+
 public struct MapContentBounds: Codable, Equatable, Sendable {
     public let width: Double
     public let height: Double

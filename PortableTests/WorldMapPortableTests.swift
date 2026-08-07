@@ -50,6 +50,37 @@ func markerInterpolation() {
     #expect(half == RouteProgressService.interpolate(from: start, to: end, progress: 0.5))
 }
 
+@Test("Illustrated region polygons contain anchors and preserve map hierarchy")
+func illustratedRegionHitAreas() {
+    #expect(GameContent.worldMapHitAreas.count == 6)
+    #expect(GameContent.worldMapHitAreas.allSatisfy { $0.contains($0.selectionAnchor) })
+    #expect(RegionHitAreaResolver.region(
+        at: .init(x: 0.40, y: 0.57),
+        in: GameContent.worldMapHitAreas
+    ) == .hearthwood)
+    #expect(RegionHitAreaResolver.region(
+        at: .init(x: 0.78, y: 0.58),
+        in: GameContent.worldMapHitAreas
+    ) == .winterwilds)
+
+    #expect(WorldMapNavigationPolicy.primaryDestination(
+        for: GameContent.hearthwood,
+        state: .unlocked
+    ) == .greatTreeDen)
+    #expect(WorldMapNavigationPolicy.primaryDestination(
+        for: GameContent.winterwilds,
+        state: .active
+    ) == .regionalMap(.winterwilds))
+    #expect(WorldMapNavigationPolicy.primaryDestination(
+        for: GameContent.greenwayCrossing,
+        state: .locked
+    ) == .information)
+    #expect(WorldMapNavigationPolicy.primaryDestination(
+        for: GameContent.westernHarbor,
+        state: .future
+    ) == .information)
+}
+
 @Test("Map reconciliation keeps legacy progress and supplies derived map defaults")
 func mapSaveReconciliation() {
     var legacy = GameSaveSnapshot.fresh()

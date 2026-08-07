@@ -112,6 +112,106 @@ final class WorldMapTests: XCTestCase {
         XCTAssertEqual(midpoint, RouteProgressService.interpolate(from: start, to: end, progress: 0.5))
     }
 
+    func testRegionPolygonsContainTheirAnchorsAndResolveBroadTapTargets() throws {
+        XCTAssertEqual(GameContent.worldMapHitAreas.count, 6)
+        for hitArea in GameContent.worldMapHitAreas {
+            XCTAssertGreaterThanOrEqual(hitArea.normalizedPolygonPoints.count, 3)
+            XCTAssertTrue(hitArea.contains(hitArea.selectionAnchor), "Selection anchor escaped \(hitArea.regionID)")
+            XCTAssertTrue(hitArea.contains(hitArea.accessibilityAnchor), "Accessibility anchor escaped \(hitArea.regionID)")
+        }
+
+        XCTAssertEqual(
+            RegionHitAreaResolver.region(at: .init(x: 0.40, y: 0.57), in: GameContent.worldMapHitAreas),
+            .hearthwood
+        )
+        XCTAssertEqual(
+            RegionHitAreaResolver.region(at: .init(x: 0.78, y: 0.58), in: GameContent.worldMapHitAreas),
+            .winterwilds
+        )
+        XCTAssertEqual(
+            RegionHitAreaResolver.region(at: .init(x: 0.64, y: 0.18), in: GameContent.worldMapHitAreas),
+            .greenwayCrossing
+        )
+        XCTAssertNil(RegionHitAreaResolver.region(at: .init(x: -0.2, y: 0.5), in: GameContent.worldMapHitAreas))
+    }
+
+    func testWorldMapSceneSelectionUsesPolygonAndInvokesCallback() {
+        let scene = WorldMapScene(art: PlaceholderMapArtFactory(), size: CGSize(width: 390, height: 720))
+        var selected: RegionID?
+        scene.onRegionTapped = { selected = $0 }
+
+        let winterTap = CGPoint(
+            x: GameContent.worldMap.contentBounds.width * 0.78,
+            y: GameContent.worldMap.contentBounds.height * 0.58
+        )
+        XCTAssertEqual(scene.selectRegion(at: winterTap), .winterwilds)
+        XCTAssertEqual(selected, .winterwilds)
+        XCTAssertEqual(scene.selectedRegionID, .winterwilds)
+    }
+
+    func testPrimaryNavigationDestinationsPreserveHierarchyAndInspectLockedRegions() {
+        let fresh = GameSaveSnapshot.fresh()
+        XCTAssertEqual(
+            WorldMapNavigationPolicy.primaryDestination(
+                for: GameContent.hearthwood,
+                state: RegionProgressionService.state(for: .hearthwood, in: fresh)
+            ),
+            .greatTreeDen
+        )
+        XCTAssertEqual(
+            WorldMapNavigationPolicy.primaryDestination(
+                for: GameContent.winterwilds,
+                state: RegionProgressionService.state(for: .winterwilds, in: fresh)
+            ),
+            .regionalMap(.winterwilds)
+        )
+        XCTAssertEqual(
+            WorldMapNavigationPolicy.primaryDestination(
+                for: GameContent.greenwayCrossing,
+                state: .locked
+            ),
+            .information
+        )
+        XCTAssertEqual(
+            WorldMapNavigationPolicy.primaryDestination(
+                for: GameContent.westernHarbor,
+                state: .future
+            ),
+            .information
+        )
+    }
+
+    func testExactAdventureProgressOnlyChangesRegionalMarkerState() {
+        let before = GameSaveSnapshot.fresh()
+        var after = before
+        let index = after.adventureProgress.firstIndex(where: { $0.adventureID == .snowlinePath })!
+        after.adventureProgress[index].accumulatedDistanceMeters = 4_250
+
+        XCTAssertEqual(
+            WorldMapSceneRenderState.make(from: before, reducedMotion: false),
+            WorldMapSceneRenderState.make(from: after, reducedMotion: false)
+        )
+        XCTAssertNotEqual(
+            RegionalRouteSceneRenderState.make(from: before, reducedMotion: false).markerPosition,
+            RegionalRouteSceneRenderState.make(from: after, reducedMotion: false).markerPosition
+        )
+    }
+
+    func testGeneratedProviderFallsBackWhenAssetsAreMissing() {
+        let provider = GeneratedMapArtProvider(textureLoader: { _ in nil })
+        let bounds = CGRect(x: 0, y: 0, width: 900, height: 1_200)
+        XCTAssertEqual(provider.worldBackdrop(in: bounds).name, "fallback-world-backdrop")
+        XCTAssertEqual(provider.regionalBackdrop(in: bounds).name, "fallback-winterwilds-backdrop")
+        XCTAssertEqual(provider.sipoExpeditionMarker(name: "Sipo").name, "fallback-sipo-marker")
+    }
+
+    func testProductionProviderLoadsIntegratedGeneratedBases() {
+        let provider = GeneratedMapArtProvider()
+        let bounds = CGRect(x: 0, y: 0, width: 900, height: 1_200)
+        XCTAssertEqual(provider.worldBackdrop(in: bounds).name, "generated-world-backdrop")
+        XCTAssertEqual(provider.regionalBackdrop(in: bounds).name, "generated-winterwilds-backdrop")
+    }
+
     func testMarkerUsesAdventureSegmentAtZeroHalfAndFullProgress() throws {
         let segment = try XCTUnwrap(GameContent.winterwildsRoute.segments.first(where: { $0.adventureID == .snowlinePath }))
         let start = GameContent.routeNode(segment.fromNodeID).normalizedMapPosition

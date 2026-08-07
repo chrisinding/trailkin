@@ -1,6 +1,6 @@
 import SpriteKit
 
-protocol MapAssetProviding {
+protocol WorldMapAssetProviding {
     func worldBackdrop(in bounds: CGRect) -> SKNode
     func connection(
         from start: CGPoint,
@@ -11,11 +11,19 @@ protocol MapAssetProviding {
     ) -> SKNode
     func regionMarker(_ definition: RegionDefinition, state: RegionMapState) -> SKNode
     func greatTreeDenLandmark() -> SKNode
+}
+
+protocol RegionalMapAssetProviding {
     func regionalBackdrop(in bounds: CGRect) -> SKNode
     func routeSegment(from start: CGPoint, to end: CGPoint, state: RouteNodeState) -> SKNode
     func routeNode(_ definition: RouteNodeDefinition, state: RouteNodeState) -> SKNode
+}
+
+protocol MapLandmarkAssetProviding {
     func sipoExpeditionMarker(name: String) -> SKNode
 }
+
+protocol MapAssetProviding: WorldMapAssetProviding, RegionalMapAssetProviding, MapLandmarkAssetProviding {}
 
 struct PlaceholderMapArtFactory: MapAssetProviding {
     private let ink = SKColor(red: 0.16, green: 0.13, blue: 0.12, alpha: 1)

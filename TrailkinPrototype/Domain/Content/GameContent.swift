@@ -162,6 +162,73 @@ public enum GameContent {
         contentBounds: .init(width: 900, height: 1_200)
     )
 
+    /// Tappable footprints for the major illustrated regions shown on the production world map.
+    /// Future southern lands remain atmospheric background until they become first-class regions.
+    public static let worldMapHitAreas: [RegionHitAreaDefinition] = [
+        .init(
+            regionID: .westernHarbor,
+            normalizedPolygonPoints: [
+                .init(x: 0.00, y: 0.10), .init(x: 0.18, y: 0.10), .init(x: 0.22, y: 0.25),
+                .init(x: 0.15, y: 0.34), .init(x: 0.02, y: 0.31)
+            ],
+            accessibilityAnchor: .init(x: 0.09, y: 0.20),
+            selectionAnchor: .init(x: 0.09, y: 0.20),
+            labelAnchor: .init(x: 0.20, y: 0.31)
+        ),
+        .init(
+            regionID: .ambercoast,
+            normalizedPolygonPoints: [
+                .init(x: 0.05, y: 0.00), .init(x: 0.38, y: 0.00), .init(x: 0.42, y: 0.18),
+                .init(x: 0.34, y: 0.35), .init(x: 0.17, y: 0.38), .init(x: 0.04, y: 0.28)
+            ],
+            accessibilityAnchor: .init(x: 0.22, y: 0.20),
+            selectionAnchor: .init(x: 0.22, y: 0.20),
+            labelAnchor: .init(x: 0.21, y: 0.12)
+        ),
+        .init(
+            regionID: .greenwayCrossing,
+            normalizedPolygonPoints: [
+                .init(x: 0.35, y: 0.00), .init(x: 0.94, y: 0.00), .init(x: 0.93, y: 0.34),
+                .init(x: 0.74, y: 0.40), .init(x: 0.52, y: 0.35), .init(x: 0.40, y: 0.25)
+            ],
+            accessibilityAnchor: .init(x: 0.64, y: 0.22),
+            selectionAnchor: .init(x: 0.64, y: 0.22),
+            labelAnchor: .init(x: 0.58, y: 0.18)
+        ),
+        .init(
+            regionID: .hearthwood,
+            normalizedPolygonPoints: [
+                .init(x: 0.18, y: 0.33), .init(x: 0.49, y: 0.33), .init(x: 0.59, y: 0.49),
+                .init(x: 0.56, y: 0.73), .init(x: 0.37, y: 0.80), .init(x: 0.19, y: 0.68)
+            ],
+            accessibilityAnchor: .init(x: 0.40, y: 0.57),
+            selectionAnchor: .init(x: 0.40, y: 0.57),
+            labelAnchor: .init(x: 0.31, y: 0.70)
+        ),
+        .init(
+            regionID: .winterwilds,
+            normalizedPolygonPoints: [
+                .init(x: 0.52, y: 0.34), .init(x: 0.97, y: 0.34), .init(x: 0.97, y: 0.82),
+                .init(x: 0.77, y: 0.83), .init(x: 0.58, y: 0.72), .init(x: 0.54, y: 0.53)
+            ],
+            accessibilityAnchor: .init(x: 0.75, y: 0.57),
+            selectionAnchor: .init(x: 0.75, y: 0.57),
+            labelAnchor: .init(x: 0.77, y: 0.65)
+        ),
+        .init(
+            regionID: .northernPass,
+            normalizedPolygonPoints: [
+                .init(x: 0.18, y: 0.78), .init(x: 0.97, y: 0.78), .init(x: 0.97, y: 1.00),
+                .init(x: 0.13, y: 1.00)
+            ],
+            accessibilityAnchor: .init(x: 0.59, y: 0.90),
+            selectionAnchor: .init(x: 0.59, y: 0.90),
+            labelAnchor: .init(x: 0.56, y: 0.82)
+        )
+    ]
+
+    public static let greatTreeDenMapAnchor = NormalizedMapPoint(x: 0.47, y: 0.60)
+
     public static let regionConnections: [RegionConnectionDefinition] = [
         .init(id: "hearthwood-winterwilds", fromRegionID: .hearthwood, toRegionID: .winterwilds, visualPathStyle: .forestRoad, lockedAppearance: .unlitSignpost, connectionType: .road, bidirectional: true, unlockRequirement: .always),
         .init(id: "hearthwood-greenway", fromRegionID: .hearthwood, toRegionID: .greenwayCrossing, visualPathStyle: .meadowRoad, lockedAppearance: .lockedGate, connectionType: .road, bidirectional: true, unlockRequirement: .futureRelease),

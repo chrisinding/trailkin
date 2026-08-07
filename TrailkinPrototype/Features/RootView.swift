@@ -20,7 +20,12 @@ struct RootView: View {
 
 private struct MainGameView: View {
     @Environment(AppStore.self) private var store
-    @State private var selection = 0
+    @State private var selection: Int
+
+    init() {
+        let opensWorldMap = ProcessInfo.processInfo.arguments.contains("-OpenWorldMap")
+        _selection = State(initialValue: opensWorldMap ? 1 : 0)
+    }
 
     var body: some View {
         #if os(iOS)

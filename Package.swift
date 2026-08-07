@@ -11,7 +11,7 @@ let package = Package(
         .target(
             name: "TrailkinCore",
             path: "TrailkinPrototype",
-            exclude: ["App", "Data", "Features", "SpriteKit"],
+            exclude: ["App", "Data", "Features", "Resources", "SpriteKit"],
             sources: [
                 "Domain/Models/GameModels.swift",
                 "Domain/Content/GameContent.swift",

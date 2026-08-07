@@ -29,6 +29,8 @@
 		A10000000000000000000015 /* PlaceholderMapArtFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000015 /* PlaceholderMapArtFactory.swift */; };
 		A10000000000000000000016 /* WorldMapScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000016 /* WorldMapScene.swift */; };
 		A10000000000000000000017 /* RegionalRouteScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000017 /* RegionalRouteScene.swift */; };
+		A10000000000000000000018 /* GeneratedMapArtProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000018 /* GeneratedMapArtProvider.swift */; };
+		A10000000000000000000019 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000019 /* Assets.xcassets */; };
 		A20000000000000000000001 /* AdventureProgressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* AdventureProgressionTests.swift */; };
 		A20000000000000000000002 /* BondAndDayPhaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* BondAndDayPhaseTests.swift */; };
 		A20000000000000000000003 /* DenConstructionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000003 /* DenConstructionTests.swift */; };
@@ -65,6 +67,8 @@
 		B10000000000000000000015 /* PlaceholderMapArtFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpriteKit/PlaceholderArt/PlaceholderMapArtFactory.swift; sourceTree = "<group>"; };
 		B10000000000000000000016 /* WorldMapScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpriteKit/Scenes/WorldMapScene.swift; sourceTree = "<group>"; };
 		B10000000000000000000017 /* RegionalRouteScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpriteKit/Scenes/RegionalRouteScene.swift; sourceTree = "<group>"; };
+		B10000000000000000000018 /* GeneratedMapArtProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpriteKit/PlaceholderArt/GeneratedMapArtProvider.swift; sourceTree = "<group>"; };
+		B10000000000000000000019 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Resources/Assets.xcassets; sourceTree = "<group>"; };
 		B20000000000000000000001 /* AdventureProgressionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdventureProgressionTests.swift; sourceTree = "<group>"; };
 		B20000000000000000000002 /* BondAndDayPhaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BondAndDayPhaseTests.swift; sourceTree = "<group>"; };
 		B20000000000000000000003 /* DenConstructionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DenConstructionTests.swift; sourceTree = "<group>"; };
@@ -104,6 +108,8 @@
 				B10000000000000000000015,
 				B10000000000000000000016,
 				B10000000000000000000017,
+				B10000000000000000000018,
+				B10000000000000000000019,
 			);
 			path = TrailkinPrototype;
 			sourceTree = "<group>";
@@ -173,7 +179,7 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		C20000000000000000000001 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C20000000000000000000001 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000019); runOnlyForDeploymentPostprocessing = 0; };
 		C20000000000000000000002 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
 
@@ -192,6 +198,7 @@
 				A10000000000000000000015,
 				A10000000000000000000016,
 				A10000000000000000000017,
+				A10000000000000000000018,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

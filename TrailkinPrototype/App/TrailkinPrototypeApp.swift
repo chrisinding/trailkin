@@ -19,7 +19,13 @@ struct TrailkinPrototypeApp: App {
             }
         }
         modelContainer = container
-        store = AppStore(repository: SwiftDataGameSaveRepository(context: ModelContext(container)))
+        let appStore = AppStore(repository: SwiftDataGameSaveRepository(context: ModelContext(container)))
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-SkipOnboarding") && !appStore.save.onboardingCompleted {
+            appStore.completeOnboarding(companionName: "Sipo")
+        }
+        #endif
+        store = appStore
     }
 
     var body: some Scene {

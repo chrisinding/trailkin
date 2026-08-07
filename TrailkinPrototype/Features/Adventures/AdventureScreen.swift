@@ -11,6 +11,9 @@ struct AdventureScreen: View {
 
     init(onReturnToDen: @escaping () -> Void = {}) {
         self.onReturnToDen = onReturnToDen
+        _showWinterwildsRoute = State(
+            initialValue: ProcessInfo.processInfo.arguments.contains("-OpenWinterwildsMap")
+        )
     }
 
     var body: some View {
@@ -32,7 +35,7 @@ struct AdventureScreen: View {
             .background(Color(red: 0.06, green: 0.11, blue: 0.14))
             .trailkinMapNavigationHidden()
             .navigationDestination(isPresented: $showWinterwildsRoute) {
-                WinterwildsRouteMapView(onReturnToDen: returnToDen)
+                WinterwildsRouteMapView()
             }
         }
         .onAppear {
@@ -55,33 +58,48 @@ struct AdventureScreen: View {
                     returnToDen()
                 }
             )
-            .presentationDetents([.medium, .large])
+            .presentationDetents([.height(300), .medium])
+            .presentationDragIndicator(.visible)
+            .presentationBackground(.thinMaterial)
         }
     }
 
     private var worldHeader: some View {
-        HStack(alignment: .top, spacing: 10) {
+        HStack(alignment: .center, spacing: 10) {
             VStack(alignment: .leading, spacing: 3) {
                 Text("The First Land")
                     .font(.headline)
                 Text(activeWorldStatus)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(TrailkinPalette.cream.opacity(0.72))
                     .lineLimit(2)
             }
             Spacer()
             regionMenu
         }
         .foregroundStyle(TrailkinPalette.cream)
-        .pixelPanel()
+        .padding(.horizontal, 12)
+        .padding(.vertical, 9)
+        .background(TrailkinPalette.bark.opacity(0.62), in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 15, style: .continuous)
+                .stroke(TrailkinPalette.gold.opacity(0.34), lineWidth: 1)
+        )
     }
 
     private var regionMenu: some View {
         Menu {
             Button("Great Tree Den, return home", systemImage: "tree.fill", action: returnToDen)
-            ForEach(GameContent.regions) { region in
+            ForEach(GameContent.worldMapHitAreas.map(\.regionID), id: \.self) { regionID in
+                let region = GameContent.region(regionID)
                 let state = RegionProgressionService.state(for: region.id, in: store.save)
-                Button("\(region.name), \(state.accessibleDescription)") {
+                let summary = [
+                    region.name,
+                    state.accessibleDescription,
+                    accessibleProgress(for: regionID),
+                    accessibleAction(for: regionID)
+                ].compactMap { $0 }.joined(separator: ", ")
+                Button(summary) {
                     selectRegion(region.id)
                 }
             }
@@ -96,35 +114,32 @@ struct AdventureScreen: View {
 
     private var worldControls: some View {
         HStack(spacing: 10) {
-            mapButton("Expedition", systemImage: "pawprint.fill") {
-                scene.recenterOnExpedition(animated: true)
-            }
-            mapButton("Great Tree", systemImage: "tree.fill") {
+            Spacer()
+            compactMapButton("Recenter on home", systemImage: "tree.fill") {
                 scene.recenterOnDen(animated: true)
             }
-            mapButton("Den", systemImage: "house.fill", action: returnToDen)
+            compactMapButton("Recenter on current expedition", systemImage: "pawprint.fill") {
+                scene.recenterOnExpedition(animated: true)
+            }
         }
-        .padding(9)
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 10))
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(TrailkinPalette.gold.opacity(0.7), lineWidth: 2))
     }
 
-    private func mapButton(_ title: String, systemImage: String, action: @escaping () -> Void) -> some View {
+    private func compactMapButton(_ title: String, systemImage: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Label(title, systemImage: systemImage)
-                .font(.caption.bold())
-                .lineLimit(1)
+            Image(systemName: systemImage)
+                .font(.headline)
+                .foregroundStyle(TrailkinPalette.cream)
+                .frame(width: 44, height: 44)
+                .background(.ultraThinMaterial, in: Circle())
+                .overlay(Circle().stroke(TrailkinPalette.gold.opacity(0.52), lineWidth: 1))
         }
-        .buttonStyle(.borderedProminent)
-        .tint(TrailkinPalette.bark.opacity(0.92))
+        .buttonStyle(.plain)
         .accessibilityLabel(title)
     }
 
     private var activeWorldStatus: String {
-        if let adventure = store.activeAdventure, let progress = store.activeAdventureProgress {
-            let percent = Int(RouteProgressService.progressFraction(for: progress, definition: adventure) * 100)
-            return "\(store.save.playerCompanion.customName) · \(adventure.name) · \(percent)%"
+        if store.activeAdventure != nil {
+            return "\(store.save.playerCompanion.customName) is exploring Winterwilds"
         }
         if RegionProgressionService.isComplete(.winterwilds, in: store.save) {
             return "Winterwilds complete · northern road revealed"
@@ -134,11 +149,28 @@ struct AdventureScreen: View {
 
     private func selectRegion(_ regionID: RegionID) {
         scene.recenter(on: regionID, animated: true)
-        if regionID == .winterwilds {
-            showWinterwildsRoute = true
-        } else {
-            selectedRegion = RegionSelection(id: regionID)
+        selectedRegion = RegionSelection(id: regionID)
+    }
+
+    private func accessibleAction(for regionID: RegionID) -> String {
+        let state = RegionProgressionService.state(for: regionID, in: store.save)
+        if regionID == .hearthwood { return "Return to the Great Tree Den" }
+        if regionID == .winterwilds && state != .locked && state != .inaccessible && state != .future {
+            return "Enter region"
         }
+        return "Show journey information"
+    }
+
+    private func accessibleProgress(for regionID: RegionID) -> String? {
+        let region = GameContent.region(regionID)
+        let adventures = region.adventureIDs.map(GameContent.adventure)
+        let required = adventures.reduce(0) { $0 + $1.requiredDistanceMeters }
+        guard required > 0 else { return nil }
+        let earned = adventures.reduce(0.0) { result, adventure in
+            let progress = store.save.adventureProgress.first(where: { $0.adventureID == adventure.id })
+            return result + min(progress?.accumulatedDistanceMeters ?? 0, adventure.requiredDistanceMeters)
+        }
+        return "\(Int(earned / required * 100)) percent complete"
     }
 
     private func applySceneState() {
@@ -163,42 +195,79 @@ private struct RegionInformationSheet: View {
     let onReturnToDen: () -> Void
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    Label(state.accessibleDescription, systemImage: stateIcon)
-                        .font(.headline)
-                        .foregroundStyle(state == .locked || state == .inaccessible ? .secondary : TrailkinPalette.gold)
-                    Text(region.description)
-                    Text(region.placeholderAppearance.capitalized)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                    if let explanation = lockedExplanation {
-                        Label(explanation, systemImage: "signpost.right.fill")
-                            .font(.subheadline)
-                            .padding()
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(TrailkinPalette.bark.opacity(0.55))
-                    }
-                    if regionID == .hearthwood {
-                        Button("Return to the Great Tree Den", systemImage: "tree.fill", action: onReturnToDen)
-                            .buttonStyle(.borderedProminent)
-                            .tint(TrailkinPalette.moss)
-                    } else if region.routeDefinitionID != nil && state != .locked && state != .inaccessible && state != .future {
-                        Button("Open Regional Route", systemImage: "map.fill", action: onOpenRoute)
-                            .buttonStyle(.borderedProminent)
-                            .tint(TrailkinPalette.moss)
-                    }
-                }
-                .padding()
+        VStack(alignment: .leading, spacing: 11) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(region.name)
+                    .font(.title2.bold())
+                Spacer()
+                Label(state.accessibleDescription, systemImage: stateIcon)
+                    .font(.caption.bold())
+                    .foregroundStyle(state == .locked || state == .inaccessible ? .secondary : TrailkinPalette.gold)
             }
-            .navigationTitle(region.name)
-            .trailkinInlineNavigationTitle()
+
+            Text(region.description)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .lineLimit(3)
+
+            if !region.adventureIDs.isEmpty {
+                HStack {
+                    Text("Regional completion")
+                    Spacer()
+                    Text("\(Int(regionalProgress * 100))%")
+                        .monospacedDigit()
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                ProgressView(value: regionalProgress)
+                    .tint(TrailkinPalette.gold)
+                    .accessibilityLabel("Regional completion")
+                    .accessibilityValue("\(Int(regionalProgress * 100)) percent")
+            }
+
+            if let explanation = lockedExplanation {
+                Label(explanation, systemImage: "signpost.right.fill")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(3)
+            }
+
+            Spacer(minLength: 0)
+
+            if primaryDestination == .greatTreeDen {
+                actionButton("Return to the Great Tree Den", systemImage: "tree.fill", action: onReturnToDen)
+            } else if case .regionalMap = primaryDestination {
+                actionButton("Enter Region", systemImage: "map.fill", action: onOpenRoute)
+            }
         }
+        .padding(.horizontal, 20)
+        .padding(.bottom, 18)
+        .accessibilityElement(children: .contain)
     }
 
     private var region: RegionDefinition { GameContent.region(regionID) }
     private var state: RegionMapState { RegionProgressionService.state(for: regionID, in: store.save) }
+    private var primaryDestination: RegionSelectionDestination {
+        WorldMapNavigationPolicy.primaryDestination(for: region, state: state)
+    }
+
+    private var regionalProgress: Double {
+        let adventures = region.adventureIDs.map(GameContent.adventure)
+        let required = adventures.reduce(0) { $0 + $1.requiredDistanceMeters }
+        guard required > 0 else { return 0 }
+        let earned = adventures.reduce(0.0) { result, adventure in
+            let progress = store.save.adventureProgress.first(where: { $0.adventureID == adventure.id })
+            return result + min(progress?.accumulatedDistanceMeters ?? 0, adventure.requiredDistanceMeters)
+        }
+        return earned / required
+    }
+
+    private func actionButton(_ title: String, systemImage: String, action: @escaping () -> Void) -> some View {
+        Button(title, systemImage: systemImage, action: action)
+            .buttonStyle(.borderedProminent)
+            .tint(TrailkinPalette.moss)
+            .frame(maxWidth: .infinity)
+    }
 
     private var stateIcon: String {
         switch state {
@@ -237,8 +306,6 @@ private struct WinterwildsRouteMapView: View {
     @State private var scene = RegionalRouteScene()
     @State private var selectedAdventure: AdventureSelection?
     @State private var completionPresentation: AdventureCompletionPresentation?
-
-    let onReturnToDen: () -> Void
 
     var body: some View {
         ZStack {
@@ -279,19 +346,25 @@ private struct WinterwildsRouteMapView: View {
     }
 
     private var routeHeader: some View {
-        HStack(alignment: .top, spacing: 10) {
+        HStack(alignment: .center, spacing: 10) {
             VStack(alignment: .leading, spacing: 3) {
                 Text("Winterwilds")
                     .font(.headline)
                 Text(routeStatus)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(TrailkinPalette.cream.opacity(0.72))
             }
             Spacer()
             adventureMenu
         }
         .foregroundStyle(TrailkinPalette.cream)
-        .pixelPanel()
+        .padding(.horizontal, 12)
+        .padding(.vertical, 9)
+        .background(TrailkinPalette.bark.opacity(0.62), in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 15, style: .continuous)
+                .stroke(TrailkinPalette.gold.opacity(0.34), lineWidth: 1)
+        )
     }
 
     private var adventureMenu: some View {
@@ -313,25 +386,24 @@ private struct WinterwildsRouteMapView: View {
 
     private var routeControls: some View {
         HStack(spacing: 10) {
+            Spacer()
             routeButton("World", systemImage: "map.fill") { dismiss() }
             routeButton("Find Sipo", systemImage: "pawprint.fill") {
                 scene.recenterOnExpedition(animated: true)
             }
-            routeButton("Den", systemImage: "house.fill", action: onReturnToDen)
         }
-        .padding(9)
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 10))
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(TrailkinPalette.gold.opacity(0.7), lineWidth: 2))
     }
 
     private func routeButton(_ title: String, systemImage: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Label(title, systemImage: systemImage)
-                .font(.caption.bold())
+            Image(systemName: systemImage)
+                .font(.headline)
+                .foregroundStyle(TrailkinPalette.cream)
+                .frame(width: 44, height: 44)
+                .background(.ultraThinMaterial, in: Circle())
+                .overlay(Circle().stroke(TrailkinPalette.gold.opacity(0.52), lineWidth: 1))
         }
-        .buttonStyle(.borderedProminent)
-        .tint(TrailkinPalette.bark.opacity(0.92))
+        .buttonStyle(.plain)
         .accessibilityLabel(title)
     }
 

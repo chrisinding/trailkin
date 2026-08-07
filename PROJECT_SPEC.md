@@ -20,7 +20,7 @@ Sipo is a calm, curious brown adventure dog inspired by a Rhodesian Ridgeback: r
 
 ## Adventure and Region Structure
 
-The primary production Adventure interface is an explorable world map, never a challenge-card list. The normal navigation hierarchy is Den → World Map → Regional Route Map → Adventure Detail Sheet. Textual status and actions belong in SwiftUI sheets and accessible menus while SpriteKit presents geography, roads, landmarks, camera movement, and identifier-based selection.
+The primary production Adventure interface is an explorable illustrated world map, never a challenge-card list, node graph, or fitness dashboard. The normal navigation hierarchy is Den → World Map → Regional Route Map → Adventure Detail Sheet. The world map shows major contiguous regions and landmarks only; individual adventures appear as environmental locations on regional maps. Players tap broad irregular geographical footprints. Permanent rectangular region cards are excluded from the normal production design. Textual status and actions belong in compact SwiftUI sheets and accessible menus while SpriteKit presents geography, roads, landmarks, camera movement, selection atmosphere, and identifier-based callbacks.
 
 Hearthwood contains the Great Tree Den near the centre-left of the initial landmass. The western edge is coastline and sea with a future harbor route. A mountain range blocks direct travel north. Winterwilds lies east of Hearthwood and its route bends east, northeast, then north toward Frostpeak. Greenway Crossing is a shorter future southern gateway whose completion will branch toward several destinations. Ambercoast lies southwest near the sea and may eventually be reached from more than one neighboring region.
 
@@ -34,7 +34,9 @@ Only one adventure is active. Unlocked routes can be switched or replayed. First
 
 Regional campaigns may contain different numbers of adventures. Connections form a graph rather than a single chain: one region may unlock multiple neighbors, multiple regions may connect to one destination, and future mountain passes and sea routes use the same model. Locked and future geography remains visible so the world can expand north, east, south, southwest, across the sea, and onto other landmasses.
 
-Sipo appears both as an interactive companion in the Den and as a derived expedition marker on the active route. The marker interpolates from authoritative Adventure distance and does not represent a second player location. Returning to the Den only changes navigation: it never resets, pauses, cancels, or reallocates progress. Placeholder map art is presentation code and will be replaced by production pixel assets without changing domain rules.
+Sipo appears both as an interactive companion in the Den and as a derived expedition marker on the active route. The world map shows only high-level active-region state; exact deterministic route interpolation remains on the regional map. The marker does not represent a second player location. Returning to the Den only changes navigation: it never resets, pauses, cancels, or reallocates progress.
+
+The current vertical spike may use generated original illustrations to test composition and atmosphere. Generated terrain is replaceable presentation, not authoritative content or confirmed final art. Dynamic text, selection, locks, completion, active flags, and Sipo progress must never be baked into background artwork. Texture-backed providers must fall back to programmer art for missing assets, tests, and previews. The Great Tree Den concept establishes the intended warm, detailed, inviting, timeless, pixel-art-inspired quality bar for map art.
 
 Every complete 500 m produces one independent, weighted roll from the active route's centralized loot table. Partial distance persists. More distance creates more rolls but does not alter a roll's rare-item probability.
 
